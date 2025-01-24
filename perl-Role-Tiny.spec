@@ -1,6 +1,6 @@
 Name:           perl-Role-Tiny
-Version:        2.000006
-Release:        1%{?org_tag}%{?dist}
+Version:        2.001004
+Release:        2%{?org_tag}%{?dist}
 Summary:        Roles. Like a nouvelle cuisine portion size slice of Moose
 License:        GPL+ or Artistic
 Group:          Development/Libraries
@@ -8,17 +8,36 @@ URL:            http://search.cpan.org/dist/Role-Tiny/
 Source0:        http://localhost/cpan//authors/id/I/IL/ILMARI/Role-Tiny-%{version}.tar.gz
 BuildRoot:      %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 BuildArch:      noarch
-BuildRequires:  perl(Exporter) >= 5.57
-BuildRequires:  perl(ExtUtils::MakeMaker)
-BuildRequires: perl(ExtUtils::ParseXS)
-BuildRequires: perl(ExtUtils::Manifest)
+BuildRequires:  perl-interpreter
+BuildRequires:  perl-generators
+BuildRequires:  perl(base)
+BuildRequires:  perl(constant)
+BuildRequires:  perl(Class::Method::Modifiers) >= 1.05
+BuildRequires:  perl(Data::Dumper)
+BuildRequires:  perl(Exporter)  >= 5.57
+BuildRequires:  perl(ExtUtils::MakeMaker) >= 6.76
+BuildRequires:  perl(lib)
+BuildRequires:  perl(mro)
+%if !%{defined perl_bootstrap}
+# Cycle: perl-Role-Tiny → perl-namespace-autoclean → perl-Moose →
+# perl-Test-Spelling → perl-Pod-Spell → perl-File-ShareDir-ProjectDistDir →
+# perl-Path-IsDev → perl-Role-Tiny
+BuildRequires:  perl(namespace::autoclean)
+%endif
 BuildRequires:  perl(Test::Fatal) >= 0.003
 BuildRequires:  perl(Test::More) >= 0.96
-BuildRequires:  perl(Class::Method::Modifiers) >= 1.05
-Requires:       perl(Exporter) >= 5.57
-Requires:       perl(Class::Method::Modifiers) >= 1.05
+BuildRequires:  perl(strict)
+BuildRequires:  perl(warnings)
 Requires:       perl(:MODULE_COMPAT_%(eval "`%{__perl} -V:version`"; echo $version))
-Autoreq:        no
+Requires:       perl(Class::Method::Modifiers) >= 1.05
+Requires:       perl(mro)
+Requires:       perl(Exporter) >= 5.57
+
+# perl-Role-Tiny was split from perl-Moo
+Conflicts:      perl-Moo < 0.009014
+
+%{?perl_default_filter}
+
 
 %description
 Role::Tiny is a minimalist role composition tool.
@@ -53,9 +72,11 @@ rm -rf %{buildroot}
 %{_mandir}/man3/*
 
 %changelog
-* Fri Jul 14 2023 BogusDateBot
-- Eliminated rpmbuild "bogus date" warnings due to inconsistent weekday,
-  by assuming the date is correct and changing the weekday.
+* Thu Jan 23 2025 Jean-Philippe Pialasse <jpp@koozali.org> 2.001004-2.sme
+- fix [SME: ]
+
+* Fri Nov 27 2020 Gavin Carr <gavin@openfusion.com.au> 2.001004-1
+- Update to version 2.001004.
 
 * Wed Apr 04 2018 Gavin Carr <gavin@openfusion.com.au> 2.000006-1
 - Update to version 2.000006.
